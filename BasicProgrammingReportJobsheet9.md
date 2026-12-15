@@ -3,7 +3,7 @@
 **Student Identity:**
 * **Name:** Fathan Nur Hidayat
 * **NIM:** 26410702084
-* **Class / Student Attendance:** 1I / 12
+* **Class / Student Attendance:** TI-1I / 12
 
 ---
 
@@ -208,11 +208,11 @@ The following is an example of the *output* display after the program is run.:
   * **Answer:** Output program: ![Experiment2Q2Result](/Experiment2Q2Result.png)
 ```java
 for (int i = 0; i < finalScores.length; i++) {
-            if (finalScores[i] > 70) {
-                String status = "PASS";
-                System.out.println("Student #" + (i + 1) + ": " + finalScores[i] + " (" + status + ")");
-            }
-        }
+    if (finalScores[i] > 70) {
+    String status = "PASS";
+    System.out.println("Student #" + (i + 1) + ": " + finalScores[i] + " (" + status + ")");
+    }
+}
 ```
 * **Question 3:** Change the loops in steps 4 and 5 from for loops to foreach loops. Can all parts of the program be converted to foreach? Explain which parts can and cannot be converted, along with the reasons.
   * **Answer:** Yes, it can be inverted to foreach, but it only reads values, so for-each works. However, for-each gives no index, so the student number (i + 1) must be tracked with a separate counter variable like number, as shown below.
@@ -268,21 +268,81 @@ This experiment continues the SIAKAD case study to produce a summary of student 
 
 #### 3.3.1 Program Code Java
 ```java
+import java.util.Scanner;
 
+public class AverageScoreArray12 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        int[] studentScores = new int[10];
+        int total = 0;
+        double average;
+
+        for(int i = 0; i < studentScores.length; i++){
+            System.out.print("Enter the score for student #" + (i + 1) + ":");
+            studentScores[i] = input.nextInt();
+            total += studentScores[i];
+
+        }
+        
+        average = (double) total / studentScores.length;
+        System.out.println("Total Score: " + total);
+        System.out.println("Average: " + average);
+
+        int highest = studentScores[0];
+        int lowest = studentScores[0];
+        for(int i = 1; i < studentScores.length; i++){
+            if(studentScores[i] > highest)
+                highest = studentScores[i];
+            if(studentScores[i] < lowest)
+                lowest = studentScores[i];
+        }
+        System.out.println("Highest Score: " + highest);
+        System.out.println("Lowest Score: " + lowest);
+
+        String category;
+        if(average >= 85){
+            category = "EXCELLENT";
+        } else if(average >= 70){
+            category = "GOOD";
+        } else {
+            category = "NEEDS IMPROVEMENT";
+        }
+        System.out.println("Class Grade: " + category);
+    }
+}
 ```
 
 #### 3.3.2 Execution Result / Screenshot Output
 The following is an example of the *output* display after the program is run.:
-![]()
+![Experiment3Output](/Experiment3Output.png)
 
 #### 3.3.3 Answers to Questions / Reflection Questions
-* **Question 1:**
-  * **Answer:** 
-* **Question 2:** 
-  * **Answer:**
-* **Question 3:** 
-* **Question 4:** 
-  * **Answer:** 
+* **Question 1:**Modify the code above so that it displays the number of students who passed, that is, students whose score is greater than 70 (> 70).
+  * **Answer:** Here is the result: ![Experiment3Q1Output](/Experiment3Q1Output.png)
+  ```java
+  int passedStudent = 0;
+        for(int i = 0; i < studentScores.length; i++){
+            if(studentScores[i] >= 70){
+                passedStudent++;
+            }
+        }
+        System.out.println("Students that passed (>= 70): " + passedStudent);
+
+  ```
+* **Question 2:** Modify the program above so that it accepts the number of array elements from user input (not always 10), while still calculating the total, average, highest value, and lowest value correctly.
+  * **Answer:** Here are the result: ![Experiment3Q2Output](/Experiment3Q2Output.png)
+  ```java
+   System.out.print("Enter the number of students: ");
+        int numStudents = input.nextInt();
+        while(numStudents <= 0){
+            System.out.print("Must be at least 1 student. Enter again: ");
+            numStudents = input.nextInt();
+        }
+        int[] studentScores = new int[numStudents];
+  ```
+* **Question 3:** Why is (double) total / studentScores.length used in the average calculation instead of simply total / studentScores.length? Explain!
+  * **Answer:** total and .length are both int, so total / length does integer division and drops the decimals (712 / 10 = 71 instead of 71.2). Casting total to double first forces floating-point division.
+
 ---
 
 ### 3.4 Experiment 4: Simple Searching and Sorting
@@ -291,18 +351,54 @@ This experiment applies simple searching and sorting algorithms to student score
 
 #### 3.4.1.1 Program Code Java (Part A - Linear Search)
 ```java
+public class ScoreSearch12 {
+    public static void main(String[] args) {
+        int[] scores = {78, 65, 90, 55, 88, 72};
+        int key = 90;
+        boolean found = false;
 
+        for(int i = 0; i < scores.length; i++){
+            if(scores[i] == key){
+                System.out.println("Score " + key + " was found at index " + i);
+                found = true;
+                break;
+            }
+        }
+        if(!found){
+            System.out.println("Score " + key + " was not found.");
+        }
+    }
+}
 ```
 #### 3.4.1.2 Program Code Java (Part B - Bubble Sort)
 ```java
+import java.util.Arrays;
 
+public class ScoreSort12 {
+    public static void main(String[] args) {
+        int[] scores = {78, 65, 90, 55, 88, 72};
+        for(int i = 0; i < scores.length - 1; i++){
+            for(int j = 0; j < scores.length - 1 - i; j++){
+                if(scores[j] > scores[j + 1]){
+                    int temp = scores[j];
+                    scores[j] = scores[j + 1];
+                    scores[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println("Sorted scores: " + Arrays.toString(scores));
+    }
+}
 ```
 
 
 #### 3.4.2 Execution Result / Screenshot Output
-The following is an example of the *output* display after the program is run.:
+The following is an example of the *output* display after the part A is run.:
+![Experiment4OutputPanelA(1)](/Experiment4OutputPanelA(1).png)
+![Experiment4OutputPartA(2)](/Experiment4OutputPartA(2).png)
 
-![]()
+The following is an example of the *output* display after the part A is run.:
+![Experiment4OutputPartB](/Experiment4OutputPartB.png)
 
 #### 3.4.3 Answers to Questions / Reflection Questions
 * **Question 1:**
