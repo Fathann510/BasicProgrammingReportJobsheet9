@@ -1,7 +1,20 @@
+import java.util.Scanner;
+
 public class ScoreSearch12 {
     public static void main(String[] args) {
-        int[] scores = {78, 65, 90, 55, 88, 72};
-        int key = 90;
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter the number of elements: ");
+        int n = input.nextInt();
+        int[] scores = new int[n];
+
+        for(int i = 0;  i < scores.length; i++){
+            System.out.print("Enter score " + (i + 1) + ": ");
+            scores[i] = input.nextInt();
+        }
+        System.out.print("Enter the key: ");
+        int key = input.nextInt();
+
         boolean found = false;
 
         for(int i = 0; i < scores.length; i++){
@@ -12,7 +25,7 @@ public class ScoreSearch12 {
             }
         }
         if(!found){
-            System.out.println("Score " + key + " was not found.");
+            System.out.println("The value of " + key + " you are looking for was not found.");
         }
     }
 }
