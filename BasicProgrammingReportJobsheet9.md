@@ -401,16 +401,73 @@ The following is an example of the *output* display after the part A is run.:
 ![Experiment4OutputPartB](/Experiment4OutputPartB.png)
 
 #### 3.4.3 Answers to Questions / Reflection Questions
-* **Question 1:**
-  * **Answer:** 
-* **Question 2:** 
+* **Question 1:**Explain the meaning of the break; statement in the Part A code above!
+  * **Answer:** break; statement's used to end the loop immediately. When the key is found, there's no need to check the remaining elements.
+* **Question 2:** Modify the Part A code so that the program accepts, as user input, the number of elements in the scores array, the array contents, and a value (key) to search for, and then prints the index position of that value (key) in the array.
   * **Answer:**
-* **Question 3:** 
-  * **Answer:**
-* **Question 4:** 
-  * **Answer:** 
-* **Question 5:** 
-  * **Answer:** 
+```java
+  import java.util.Scanner;
+
+public class ScoreSearch12 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter the number of elements: ");
+        int n = input.nextInt();
+        int[] scores = new int[n];
+
+        for(int i = 0;  i < scores.length; i++){
+            System.out.print("Enter score " + (i + 1) + ": ");
+            scores[i] = input.nextInt();
+        }
+        System.out.print("Enter the key: ");
+        int key = input.nextInt();
+        
+        boolean found = false;
+
+        for(int i = 0; i < scores.length; i++){
+            if(scores[i] == key){
+                System.out.println("Score " + key + " was found at index " + i);
+                found = true;
+                break;
+            }
+        }
+        if(!found){
+            System.out.println("Score " + key + " was not found.");
+        }
+    }
+}
+```
+* **Question 3:** Modify the Part A program so that it displays the message "The value you are looking for was not found" in a more informative format when the value being searched for (key) does not exist in the array.
+  * **Answer:** I add this code
+```java
+        if(!found){
+            System.out.println("The value of " + key + " you are looking for was not found.");
+        }
+```
+* **Question 4:** Explain step by step how the bubble sort algorithm in Part B works, using the test data provided!
+  * **Answer:** Bubble sort on {78, 65, 90, 55, 88, 72}. Each pass compares neighbours and swaps if left > right, so the largest remaining value "bubbles" to the end:
+- Pass 1: 78,65 swap → 65,78,90,55,88,72; 78,90 ok; 90,55 swap; 90,88 swap; 90,72 swap → 65, 78, 55, 88, 72, 90
+- Pass 2: 65,78 ok; 78,55 swap; 78,88 ok; 88,72 swap → 65, 55, 78, 72, 88, 90
+- Pass 3: 65,55 swap; 65,78 ok; 78,72 swap → 55, 65, 72, 78, 88, 90
+ Pass 4: 55,65 ok; 65,72 ok → no swaps, already sorted
+- Result: [55, 65, 72, 78, 88, 90]
+The inner loop stops at length - 1 - i because the last i elements are already in their final place.
+* **Question 5:** Modify the Part B program so that it sorts the array from the largest to the smallest value (descending), instead of from the smallest to the largest.
+  * **Answer:** I modified the comparison changes: > becomes <
+```java
+        int[] scores2 = {78, 65, 90, 55, 88, 72};
+        for (int i = 0; i < scores2.length - 1; i++) {
+            for (int j = 0; j < scores2.length - 1 - i; j++) {
+                if (scores2[j] < scores2[j + 1]) {
+                    int temp = scores2[j];
+                    scores2[j] = scores2[j + 1];
+                    scores2[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println("Descending Sorted Scores: " + Arrays.toString(scores2));
+```
 ---
 
 ## 4: ASSIGNMENT
