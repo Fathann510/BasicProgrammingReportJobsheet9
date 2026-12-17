@@ -482,11 +482,54 @@ Write a program that can store and manage student scores (integers). The program
 
 ### 4.1.1 Program Code Java
 ```java
+import java.util.Scanner;
 
+public class Assignment112 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter the number of student : ");
+        int n = input.nextInt();
+
+        while(n <= 0){
+            System.out.print("Invalid input. Enter the number of student: ");
+            n = input.nextInt();
+        }
+        
+        int scores[] = new int[n];
+        int total = 0;
+        for(int i = 0; i < scores.length; i++){
+            System.out.print("Enter score for student " + (i + 1) + ": ");
+            scores[i] = input.nextInt();
+            total += scores[i];
+        }
+        double average = (double) total / n;
+        int highest = scores[0];
+        int lowest = scores[0];
+        for (int i = 1; i < n; i++) {
+            if (scores[i] > highest) {
+                highest = scores[i];
+            }
+            if (scores[i] < lowest) {
+                lowest = scores[i];
+            }
+        }
+
+        System.out.println("================================");
+        System.out.println("Average score: " + average);
+        System.out.println("Highest score: " + highest);
+        System.out.println("Lowest score: " + lowest);
+
+        for(int i = 0; i < n; i++){
+            String status = (scores[i] > 70) ? "Passed" : "Failed";
+            System.out.println("Student " + (i + 1) + ": " + scores[i] + " - " + status);
+        }
+    }
+}
 ```
 
 #### 4.1.2 Execution Result / Screenshot Output
-![]()
+![Assignment1Output](/Assignment1Output.png)
 
 ### 4.2 Assignment 2: Campus Café Ordering Application
 Write a program that can manage food and beverage orders at a campus café. The program provides a predefined menu list, allows users to select menu items through a search feature, records orders, and calculates the total cost.
@@ -503,12 +546,91 @@ The program you write must meet the following requirements:
 
 ### 4.2.1 Program Code Java
 ```java
+import java.util.Scanner;
 
+public class Assignment212 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        String menu[] = {"Fried Rice", "Fried Noodles", "Toast", "French Fries", "Pulled Tea", "Cappucino", "Chocolate Ice"};
+        int price[] = {15000, 13000, 10000, 12000, 8000, 18000, 18000, 20000};
+
+        System.out.println("===== Campus Cafe Menu =====");
+        for(int i = 0; i < menu.length; i++){
+            System.out.printf("%d. %-15s Rp%,d%n", i + 1, menu[i], price[i]);
+        }
+
+        System.out.print("\n Search a menu item: ");
+        String query = input.nextLine();
+        int index = -1;
+        for(int i = 0; i < menu.length; i++){
+            if(menu[i].equalsIgnoreCase(query)){
+                index = i;
+                break;
+            }   
+        }
+        if (index != -1){
+            System.out.printf("%s is available at index %d with price Rp%,d%n", menu[index], index, price[index]);
+        } else {
+            System.out.println("Sorry, \"" + query + "\" is not available on the menu.");
+        }
+        
+          System.out.print("\nHow many items do you want to order? ");
+        int n = Integer.parseInt(input.nextLine().trim());
+        while (n <= 0) {
+            System.out.print("Must be at least 1. How many items? ");
+            n = Integer.parseInt(input.nextLine().trim());
+        }
+
+        String orders[] = new String[n];
+        int orderPrices[] = new int[n];
+        int total = 0;
+
+        for(int i = 0; i < n; i++){
+            int found = -1;
+            while(found == -1){
+                System.out.print("Item #" + (i + 1) + " name: ");
+                String name = input.nextLine().trim();
+
+                for(int j = 0; j < menu.length; j++){
+                    if(menu[j].equalsIgnoreCase(name)){
+                        found = j;
+                        break;
+                    }
+                }
+                if(found == -1){
+                System.out.println("  \"" + name + "\" is not on the menu, please try again.");
+                }
+            }
+        orders[i] = menu[found];
+        orderPrices[i] = price[found];
+        total += price[found]; 
+        }
+        System.out.println("\n========== ORDER SUMMARY ==========");
+        
+        for (int i = 0; i < n; i++) {
+            System.out.printf("%2d. %-15s Rp%,10d%n", i + 1, orders[i], orderPrices[i]);
+        }
+
+        System.out.println("-----------------------------------");
+        System.out.printf("    %-15s Rp%,10d%n", "TOTAL", total);
+        System.out.println("===================================");
+
+        input.close();
+    }
+}
 ```
 
 #### 4.2.2 Execution Result / Screenshot Output
-![]()
+![Assignment2Output](/Assignment2Output.png)
 
 --- 
 
 ## 5: CONCLUSION
+In this lab, I learned that a one-dimensional array stores multiple values of the same type in a single variable, accessed by an index that starts at 0. Its size is fixed once it is created, and accessing an index outside the valid range causes an ArrayIndexOutOfBoundsException at runtime.
+
+Loops are the main way to work with arrays. A for loop is the most flexible because it gives access to the index, while a foreach loop is simpler but can only read the values, and Arrays.toString() displays the whole array quickly. Using loops, arrays can be used to calculate the total, average, highest and lowest values, such as in the student score case study. When dividing the total by the number of elements, the total must be cast to double to avoid losing the decimal part.
+
+Linear search finds a value by checking the elements one by one, and bubble sort orders an array by repeatedly comparing and swapping neighbouring elements. Both are simple and easy to understand, but they become slower as the amount of data grows.
+
+Finally, the SIAKAD score management and campus café ordering programs showed that arrays, loops, searching and validation can be combined to solve real everyday problems.
